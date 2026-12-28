@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гримуар • Лес и Луна</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #14120f;
+      color: #e8dcc8;
+      line-height: 1.5;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+      border-bottom: 1px solid #3a3327;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin: 0;
+      color: #d9b36c;
+      letter-spacing: 0.1em;
+    }
+    header p {
+      margin: 0.5rem 0 0;
+      color: #a89b82;
+      font-style: italic;
+    }
+    main {
+      padding: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1c1813;
+      border: 1px solid #3a3327;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      color: #d9b36c;
+      font-size: 1.2rem;
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.4rem;
+      border-bottom: 1px solid #2c261d;
+      text-align: left;
+    }
+    th {
+      color: #c4a76c;
+    }
+    .wheel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .wheel div {
+      background: #262017;
+      border-radius: 8px;
+      padding: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .wheel strong { color: #d9b36c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌙 Гримуар 🌿</h1>
+    <p>Колесо года, луна 2027 и травы Подмосковья</p>
+  </header>
+
+  <main>
+    <!-- КОЛЕСО ГОДА -->
+    <section class="card">
+      <h2>🕯 Праздники Колеса года</h2>
+      <div class="wheel">
+        <div><strong>Йоль</strong> — 21/22.12</div>
+        <div><strong>Имболк</strong> — 1/2.02</div>
+        <div><strong>Остара</strong> — 20/21.03</div>
+        <div><strong>Белтайн</strong> — 30.04/1.05</div>
+        <div><strong>Лита</strong> — 21.06</div>
+        <div><strong>Ламмас</strong> — 1/2.08</div>
+        <div><strong>Мабон</strong> — 22/23.09</div>
+        <div><strong>Самайн</strong> — 31.10/1.11</div>
+      </div>
+    </section>
+
+    <!-- ЛУННЫЙ КАЛЕНДАРЬ -->
+    <section class="card">
+      <h2>🌕 Лунный календарь 2027</h2>
+      <p><em>Фазы на 2027 (даты новолуний и полнолуний, UTC/МСК).</em></p>
+      <table>
+        <tr><th>Месяц</th><th>Новолуние</th><th>Полнолуние</th></tr>
+        <tr><td>Январь</td><td>7</td><td>22</td></tr>
+        <tr><td>Февраль</td><td>6</td><td>20</td></tr>
+        <tr><td>Март</td><td>8</td><td>22</td></tr>
+        <tr><td>Апрель</td><td>6</td><td>20</td></tr>
+        <tr><td>Май</td><td>6</td><td>20</td></tr>
+        <tr><td>Июнь</td><td>4</td><td>18</td></tr>
+        <tr><td>Июль</td><td>4</td><td>18</td></tr>
+        <tr><td>Август</td><td>2</td><td>17</td></tr>
+        <tr><td>Сентябрь</td><td>1</td><td>15</td></tr>
+        <tr><td>Октябрь</td><td>1</td><td>15</td></tr>
+        <tr><td>Ноябрь</td><td>30</td><td>13</td></tr>
+        <tr><td>Декабрь</td><td>29</td><td>13</td></tr>
+      </table>
+    </section>
+
+    <!-- ТРАВЫ -->
+    <section class="card">
+      <h2>🌿 Травы Подмосковья (сбор)</h2>
+      <p><em>Лес, опушки, луга. Собирай в сухую погоду, вдали от дорог.</em></p>
+      <table>
+        <tr><th>Трава</th><th>Сезон</th><th>Где</th></tr>
+        <tr><td>Зверобой</td><td>Июнь–июль</td><td>Луга, опушки</td></tr>
+        <tr><td>Душица</td><td>Июль–август</td><td>Сухие луга, поляны</td></tr>
+        <tr><td>Тысячелистник</td><td>Июнь–сентябрь</td><td>Луга, обочины</td></tr>
+        <tr><td>Ромашка аптечная</td><td>Июнь–август</td><td>Поляны, поля</td></tr>
+        <tr><td>Подорожник</td><td>Май–сентябрь</td><td>Тропы, луга</td></tr>
+        <tr><td>Иван-чай</td><td>Июль–август</td><td>Вырубки, опушки</td></tr>
+        <tr><td>Крапива</td><td>Май–июнь</td><td>Влажные места, сады</td></tr>
+        <tr><td>Полынь</td><td>Июнь–август</td><td>Пустыри, обочины</td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
