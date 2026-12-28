@@ -3,91 +3,229 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Гримуар • Лес и Луна</title>
+  <title>Гримуар • Колесо года</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    body { margin:0; font-family:"Georgia",serif; background:#14120f; color:#e8dcc8; line-height:1.5; }
-    header { text-align:center; padding:2rem 1rem 1rem; border-bottom:1px solid #3a3327; }
-    header h1 { font-size:2rem; margin:0; color:#d9b36c; letter-spacing:.1em; }
-    header p { margin:.5rem 0 0; color:#a89b82; font-style:italic; }
-    main { padding:1rem; max-width:800px; margin:0 auto; }
-    .card { background:#1c1813; border:1px solid #3a3327; border-radius:12px; padding:1.2rem; margin-bottom:1rem; }
-    h2 { color:#d9b36c; font-size:1.2rem; margin-top:0; }
-    .holiday { background:#262017; border-radius:8px; padding:.6rem; margin-bottom:.5rem; }
-    .holiday strong { color:#d9b36c; }
-    table { width:100%; border-collapse:collapse; font-size:.9rem; }
-    th,td { padding:.4rem; border-bottom:1px solid #2c261d; text-align:left; }
-    th { color:#c4a76c; }
-    textarea, input { width:100%; background:#262017; border:1px solid #3a3327; color:#e8dcc8; border-radius:8px; padding:.5rem; font-family:inherit; }
-    button { background:#d9b36c; color:#14120f; border:none; padding:.5rem 1rem; border-radius:8px; font-weight:bold; margin-top:.5rem; cursor:pointer; }
+    :root {
+      --bg: #100e0b;
+      --card: #1a1611;
+      --line: #3a3024;
+      --gold: #d9b36c;
+      --gold-soft: #a89b82;
+      --wine: #7a2e22;
+      --moss: #4a5a36;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(217,179,108,.12), transparent 60%),
+        radial-gradient(circle at 10% 90%, rgba(74,90,54,.12), transparent 50%),
+        var(--bg);
+      color: #e8dcc8;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    header h1 {
+      font-family: "Cinzel", serif;
+      font-size: 2.4rem;
+      letter-spacing: .14em;
+      margin: 0;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(217,179,108,.25);
+    }
+    header p {
+      margin: .4rem 0 0;
+      color: var(--gold-soft);
+      font-style: italic;
+    }
+    main {
+      padding: 1rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 0 40px rgba(0,0,0,.35) inset;
+    }
+    h2 {
+      font-family: "Cinzel", serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-top: 0;
+      letter-spacing: .04em;
+    }
+
+    /* КОЛЕСО */
+    .wheel-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    svg text { font-family: "Cormorant Garamond", serif; }
+    .wheel-label {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-style: italic;
+      font-size: .95rem;
+      text-align: center;
+      width: 90%;
+    }
+
+    /* ЛЕСТНИЦА */
+    .stairs {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: .5rem;
+      margin-top: .5rem;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      background: linear-gradient(90deg, #221c15, #1a1611);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: .6rem .8rem;
+      position: relative;
+    }
+    .step .icon {
+      font-size: 1.6rem;
+      width: 2.2rem;
+      text-align: center;
+      filter: drop-shadow(0 0 6px rgba(217,179,108,.35));
+    }
+    .step .text strong {
+      color: var(--gold);
+      font-family: "Cinzel", serif;
+      font-size: .98rem;
+    }
+    .step .text span {
+      display: block;
+      font-size: .88rem;
+      color: #c9bda6;
+    }
+
+    /* БИНГО */
+    .bingo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .6rem;
+    }
+    .bingo-item {
+      background: #221c15;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .6rem;
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      cursor: pointer;
+      transition: .2s;
+      font-size: .9rem;
+    }
+    .bingo-item:hover { border-color: var(--gold); }
+    .bingo-item.done {
+      background: rgba(217,179,108,.12);
+      border-color: var(--gold);
+      text-decoration: line-through;
+      color: var(--gold-soft);
+    }
+    .bingo-item .bicon { font-size: 1.3rem; }
+
+    /* ЗАМЕТКИ */
+    textarea {
+      width: 100%;
+      background: #221c15;
+      border: 1px solid var(--line);
+      color: #e8dcc8;
+      border-radius: 8px;
+      padding: .5rem;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    button {
+      background: var(--gold);
+      color: #100e0b;
+      border: none;
+      padding: .5rem 1rem;
+      border-radius: 8px;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      margin-top: .5rem;
+      cursor: pointer;
+    }
+    button:hover { background: #e8c983; }
+
+    .subtitle {
+      color: var(--gold-soft);
+      font-style: italic;
+      margin: 0 0 .8rem;
+      font-size: .95rem;
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>🌙 Гримуар 🌿</h1>
-    <p>Колесо года, луна 2027 и травы Подмосковья</p>
+    <p>Колесо года • луна 2027 • травы Подмосковья</p>
   </header>
 
   <main>
+    <!-- КОЛЕСО -->
     <section class="card">
       <h2>🌗 Сегодня в Колесе года</h2>
-      <div id="wheel-wrap" style="display:flex;justify-content:center;">
-        <svg id="wheel" viewBox="0 0 300 300" width="280" height="280">
-          <circle cx="150" cy="150" r="130" fill="none" stroke="#3a3327" stroke-width="2"/>
+      <div class="wheel-wrap">
+        <svg id="wheel" viewBox="0 0 320 340" width="300" height="318">
+          <circle cx="160" cy="160" r="148" fill="none" stroke="#3a3024" stroke-width="1.5"/>
+          <circle cx="160" cy="160" r="136" fill="none" stroke="#3a3024" stroke-width="1"/>
+          <circle cx="160" cy="160" r="72" fill="none" stroke="#3a3024" stroke-width="1" stroke-dasharray="4 4"/>
           <g id="sectors"></g>
-          <line id="pointer" x1="150" y1="150" x2="150" y2="30" stroke="#d9b36c" stroke-width="3"/>
-          <circle cx="150" cy="150" r="6" fill="#d9b36c"/>
+          <line id="pointer" x1="160" y1="160" x2="160" y2="12" stroke="#d9b36c" stroke-width="3"/>
+          <circle cx="160" cy="160" r="6" fill="#d9b36c"/>
         </svg>
       </div>
-      <p id="today-text" style="text-align:center;color:#d9b36c;"></p>
+      <p id="today-text" style="text-align:center;color:#d9b36c;font-style:italic;margin-top:.6rem;"></p>
     </section>
 
+    <!-- ЛЕСТНИЦА -->
     <section class="card">
-      <h2>🕯 Праздники Колеса года</h2>
-      <div class="holiday"><strong>Йоль — 21/22.12</strong><br>Зимнее солнцестояние, рождение Солнца. Ритуал: свечи, йольское полено, благодарность.</div>
-      <div class="holiday"><strong>Имболк — 1/2.02</strong><br>Пробуждение, первые ростки. Ритуал: свечи, молоко/мёд, посадка семян.</div>
-      <div class="holiday"><strong>Остара — 20/21.03</strong><br>Весеннее равноденствие, баланс. Ритуал: цветы, яйца, посадка.</div>
-      <div class="holiday"><strong>Белтайн — 30.04/1.05</strong><br>Огонь, плодородие, союз. Ритуал: костёр/свечи, ленты на дерево, зелень.</div>
-      <div class="holiday"><strong>Лита — 21.06</strong><br>Летнее солнцестояние, максимум света. Ритуал: костёр, травы, вода, благодарность.</div>
-      <div class="holiday"><strong>Ламмас — 1/2.08</strong><br>Первый урожай. Ритуал: хлеб, зерно, благодарность.</div>
-      <div class="holiday"><strong>Мабон — 22/23.09</strong><br>Осеннее равноденствие, сбор. Ритуал: яблоки, орехи, свечи, итоги.</div>
-      <div class="holiday"><strong>Самайн — 31.10/1.11</strong><br>Ночь предков, граница миров. Ритуал: свеча, фото предков, тишина.</div>
+      <h2>🪜 Лестница сезонов</h2>
+      <p class="subtitle">Снизу вверх — от тишины к свету.</p>
+      <div class="stairs">
+        <div class="step"><div class="icon">🕯</div><div class="text"><strong>Йоль</strong><span>21/22.12 — тишина, свечи, рождение Солнца</span></div></div>
+        <div class="step"><div class="icon">🌱</div><div class="text"><strong>Имболк</strong><span>1/2.02 — пробуждение, молоко и мёд</span></div></div>
+        <div class="step"><div class="icon">🐇</div><div class="text"><strong>Остара</strong><span>20/21.03 — равноденствие, яйца, цветы</span></div></div>
+        <div class="step"><div class="icon">🔥</div><div class="text"><strong>Белтайн</strong><span>30.04/1.05 — огонь, ленты, союз</span></div></div>
+        <div class="step"><div class="icon">☀️</div><div class="text"><strong>Лита</strong><span>21.06 — солнцестояние, максимум света</span></div></div>
+        <div class="step"><div class="icon">🌾</div><div class="text"><strong>Ламмас</strong><span>1/2.08 — первый урожай, хлеб</span></div></div>
+        <div class="step"><div class="icon">🍎</div><div class="text"><strong>Мабон</strong><span>22/23.09 — сбор, итоги, яблоки</span></div></div>
+        <div class="step"><div class="icon">🕸</div><div class="text"><strong>Самайн</strong><span>31.10/1.11 — ночь предков, тишина</span></div></div>
+      </div>
     </section>
 
+    <!-- БИНГО -->
     <section class="card">
-      <h2>🌕 Лунный календарь 2027</h2>
-      <p><em>Фазы на 2027 (новолуния и полнолуния).</em></p>
-      <table>
-        <tr><th>Месяц</th><th>Новолуние</th><th>Полнолуние</th></tr>
-        <tr><td>Январь</td><td>7</td><td>22</td></tr>
-        <tr><td>Февраль</td><td>6</td><td>20</td></tr>
-        <tr><td>Март</td><td>8</td><td>22</td></tr>
-        <tr><td>Апрель</td><td>6</td><td>20</td></tr>
-        <tr><td>Май</td><td>6</td><td>20</td></tr>
-        <tr><td>Июнь</td><td>4</td><td>18</td></tr>
-        <tr><td>Июль</td><td>4</td><td>18</td></tr>
-        <tr><td>Август</td><td>2</td><td>17</td></tr>
-        <tr><td>Сентябрь</td><td>1</td><td>15</td></tr>
-        <tr><td>Октябрь</td><td>1</td><td>15</td></tr>
-        <tr><td>Ноябрь</td><td>30</td><td>13</td></tr>
-        <tr><td>Декабрь</td><td>29</td><td>13</td></tr>
-      </table>
+      <h2>🌲 Бинго лесной ведьмы</h2>
+      <p class="subtitle">Отметь то, что про тебя. Сохраняется в браузере.</p>
+      <div class="bingo" id="bingo"></div>
     </section>
 
-    <section class="card">
-      <h2>🌿 Травы Подмосковья</h2>
-      <table>
-        <tr><th>Трава</th><th>Сезон</th><th>Где</th></tr>
-        <tr><td>Зверобой</td><td>Июнь–июль</td><td>Луга, опушки</td></tr>
-        <tr><td>Душица</td><td>Июль–август</td><td>Сухие луга</td></tr>
-        <tr><td>Тысячелистник</td><td>Июнь–сентябрь</td><td>Луга, обочины</td></tr>
-        <tr><td>Ромашка</td><td>Июнь–август</td><td>Поляны</td></tr>
-        <tr><td>Подорожник</td><td>Май–сентябрь</td><td>Тропы</td></tr>
-        <tr><td>Иван-чай</td><td>Июль–август</td><td>Вырубки</td></tr>
-        <tr><td>Крапива</td><td>Май–июнь</td><td>Влажные места</td></tr>
-        <tr><td>Полынь</td><td>Июнь–август</td><td>Пустыри</td></tr>
-      </table>
-    </section>
-
+    <!-- ЗАМЕТКИ -->
     <section class="card">
       <h2>📝 Заметки</h2>
       <textarea id="notes" rows="6" placeholder="Твои наблюдения, травы, сны..."></textarea>
@@ -108,7 +246,7 @@
     ];
 
     const g = document.getElementById('sectors');
-    const r = 120, cx = 150, cy = 150;
+    const r = 132, cx = 160, cy = 160;
     const n = 8;
 
     holidays.forEach((h, i) => {
@@ -118,19 +256,19 @@
       const x2 = cx + r*Math.cos(a2), y2 = cy + r*Math.sin(a2);
       const path = document.createElementNS("http://www.w3.org/2000/svg","path");
       path.setAttribute("d", `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
-      path.setAttribute("fill", "#262017");
-      path.setAttribute("stroke", "#3a3327");
+      path.setAttribute("fill", "#221c15");
+      path.setAttribute("stroke", "#3a3024");
       path.setAttribute("stroke-width", "1");
       g.appendChild(path);
 
       const mid = (a1+a2)/2;
-      const tx = cx + (r-35)*Math.cos(mid);
-      const ty = cy + (r-35)*Math.sin(mid);
+      const tx = cx + (r-38)*Math.cos(mid);
+      const ty = cy + (r-38)*Math.sin(mid);
       const text = document.createElementNS("http://www.w3.org/2000/svg","text");
       text.setAttribute("x", tx);
       text.setAttribute("y", ty);
       text.setAttribute("fill", "#d9b36c");
-      text.setAttribute("font-size", "9");
+      text.setAttribute("font-size", "9.5");
       text.setAttribute("text-anchor", "middle");
       text.textContent = h.name;
       g.appendChild(text);
@@ -148,18 +286,44 @@
 
     const idx = holidays.indexOf(nearest);
     const angle = (idx + 0.5) / n * 2 * Math.PI - Math.PI/2;
-    const px = cx + 110*Math.cos(angle), py = cy + 110*Math.sin(angle);
+    const px = cx + 122*Math.cos(angle), py = cy + 122*Math.sin(angle);
     document.getElementById('pointer').setAttribute('x2', px);
     document.getElementById('pointer').setAttribute('y2', py);
 
     document.getElementById('today-text').textContent =
       `Сегодня: ${now.toLocaleDateString('ru-RU')} • ближайший праздник: ${nearest.name} (${nearest.date.split('-').reverse().join('.')})`;
 
+    // БИНГО
+    const bingoItems = [
+      {icon:"🦊", text:"Разговариваю с животными"},
+      {icon:"🌿", text:"Храню сушёные травы"},
+      {icon:"🪵", text:"Ухожу в лес и возвращаюсь с палкой"},
+      {icon:"🍵", text:"Знаю минимум 3 способа сделать зелье из чая"},
+      {icon:"🌲", text:"Выгляжу так, будто упала с сосны"},
+      {icon:"🍃", text:"В карманах лист, шишка и камушек"},
+      {icon:"🦉", text:"Доверяю совам больше, чем людям"},
+      {icon:"🏚", text:"Имею репутацию странной, но не пугающей"}
+    ];
+    const bingoBox = document.getElementById('bingo');
+    const savedBingo = JSON.parse(localStorage.getItem('grimoire-bingo') || '[]');
+
+    bingoItems.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'bingo-item' + (savedBingo.includes(i) ? ' done' : '');
+      div.innerHTML = `<span class="bicon">${item.icon}</span><span>${item.text}</span>`;
+      div.onclick = () => {
+        div.classList.toggle('done');
+        const done = [...document.querySelectorAll('.bingo-item.done')].map(el => [...bingoBox.children].indexOf(el));
+        localStorage.setItem('grimoire-bingo', JSON.stringify(done));
+      };
+      bingoBox.appendChild(div);
+    });
+
     const notes = document.getElementById('notes');
     notes.value = localStorage.getItem('grimoire-notes') || '';
     document.getElementById('save-notes').onclick = () => {
       localStorage.setItem('grimoire-notes', notes.value);
-      alert('Сохранено 🖤');
+      alert('Сохранено 🕯');
     };
   </script>
 </body>
