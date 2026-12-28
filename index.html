@@ -29,6 +29,19 @@
 
   <main>
     <section class="card">
+      <h2>🌗 Сегодня в Колесе года</h2>
+      <div id="wheel-wrap" style="display:flex;justify-content:center;">
+        <svg id="wheel" viewBox="0 0 300 300" width="280" height="280">
+          <circle cx="150" cy="150" r="130" fill="none" stroke="#3a3327" stroke-width="2"/>
+          <g id="sectors"></g>
+          <line id="pointer" x1="150" y1="150" x2="150" y2="30" stroke="#d9b36c" stroke-width="3"/>
+          <circle cx="150" cy="150" r="6" fill="#d9b36c"/>
+        </svg>
+      </div>
+      <p id="today-text" style="text-align:center;color:#d9b36c;"></p>
+    </section>
+
+    <section class="card">
       <h2>🕯 Праздники Колеса года</h2>
       <div class="holiday"><strong>Йоль — 21/22.12</strong><br>Зимнее солнцестояние, рождение Солнца. Ритуал: свечи, йольское полено, благодарность.</div>
       <div class="holiday"><strong>Имболк — 1/2.02</strong><br>Пробуждение, первые ростки. Ритуал: свечи, молоко/мёд, посадка семян.</div>
@@ -83,6 +96,65 @@
   </main>
 
   <script>
+    const holidays = [
+      {name:"Йоль", date:"12-21"},
+      {name:"Имболк", date:"02-01"},
+      {name:"Остара", date:"03-20"},
+      {name:"Белтайн", date:"04-30"},
+      {name:"Лита", date:"06-21"},
+      {name:"Ламмас", date:"08-01"},
+      {name:"Мабон", date:"09-22"},
+      {name:"Самайн", date:"10-31"}
+    ];
+
+    const g = document.getElementById('sectors');
+    const r = 120, cx = 150, cy = 150;
+    const n = 8;
+
+    holidays.forEach((h, i) => {
+      const a1 = (i/n)*2*Math.PI - Math.PI/2;
+      const a2 = ((i+1)/n)*2*Math.PI - Math.PI/2;
+      const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+      const x2 = cx + r*Math.cos(a2), y2 = cy + r*Math.sin(a2);
+      const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+      path.setAttribute("d", `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
+      path.setAttribute("fill", "#262017");
+      path.setAttribute("stroke", "#3a3327");
+      path.setAttribute("stroke-width", "1");
+      g.appendChild(path);
+
+      const mid = (a1+a2)/2;
+      const tx = cx + (r-35)*Math.cos(mid);
+      const ty = cy + (r-35)*Math.sin(mid);
+      const text = document.createElementNS("http://www.w3.org/2000/svg","text");
+      text.setAttribute("x", tx);
+      text.setAttribute("y", ty);
+      text.setAttribute("fill", "#d9b36c");
+      text.setAttribute("font-size", "9");
+      text.setAttribute("text-anchor", "middle");
+      text.textContent = h.name;
+      g.appendChild(text);
+    });
+
+    const now = new Date();
+    let nearest = holidays[0];
+    let best = 999;
+    holidays.forEach(h => {
+      const [m,d] = h.date.split('-').map(Number);
+      const hd = new Date(now.getFullYear(), m-1, d);
+      const diff = Math.min(Math.abs(now - hd), 365*86400000 - Math.abs(now - hd));
+      if (diff < best) { best = diff; nearest = h; }
+    });
+
+    const idx = holidays.indexOf(nearest);
+    const angle = (idx + 0.5) / n * 2 * Math.PI - Math.PI/2;
+    const px = cx + 110*Math.cos(angle), py = cy + 110*Math.sin(angle);
+    document.getElementById('pointer').setAttribute('x2', px);
+    document.getElementById('pointer').setAttribute('y2', py);
+
+    document.getElementById('today-text').textContent =
+      `Сегодня: ${now.toLocaleDateString('ru-RU')} • ближайший праздник: ${nearest.name} (${nearest.date.split('-').reverse().join('.')})`;
+
     const notes = document.getElementById('notes');
     notes.value = localStorage.getItem('grimoire-notes') || '';
     document.getElementById('save-notes').onclick = () => {
