@@ -69,7 +69,7 @@
       font-size: 1.05rem;
     }
     .wheel-wrap { display: flex; justify-content: center; padding: .5rem 0; }
-    #wheel { width: 100%; max-width: 480px; height: auto; }
+    #wheel, #slav-wheel { width: 100%; max-width: 480px; height: auto; }
     svg text { font-family: "Cormorant Garamond", serif; }
     .holiday-story {
       margin-top: 1rem;
@@ -130,22 +130,18 @@
     }
     .chronicle-entry .date { color: var(--gold); font-family: "Cinzel", serif; font-size: .95rem; }
     .chronicle-entry .text { margin-top: .3rem; white-space: pre-wrap; }
-    .ritual {
-      margin-top: .4rem;
-      font-size: .95rem;
-      color: #c9bda6;
-    }
+    .ritual { margin-top: .4rem; font-size: .95rem; color: #c9bda6; }
   </style>
 </head>
 <body>
   <header>
     <h1>🌙 Гримуар 🌿</h1>
-    <p>Колесо года • луна 2027 • травы Подмосковья</p>
+    <p>Колесо года • славянский круг • луна • травы</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>🌗 Сегодня в Колесе года</h2>
+      <h2>🌗 Западное Колесо года</h2>
       <div class="wheel-wrap">
         <svg id="wheel" viewBox="0 0 400 420">
           <circle cx="200" cy="200" r="185" fill="none" stroke="#3a3024" stroke-width="2"/>
@@ -158,6 +154,20 @@
       </div>
       <p id="today-text" style="text-align:center;color:#d9b36c;font-style:italic;margin-top:.6rem;font-size:1.05rem;"></p>
       <div class="holiday-story" id="holiday-story"></div>
+    </section>
+
+    <section class="card">
+      <h2>🌲 Славянский круг</h2>
+      <p class="subtitle">Коляда, Масленица, Купала, Осенины...</p>
+      <div class="wheel-wrap">
+        <svg id="slav-wheel" viewBox="0 0 400 420">
+          <circle cx="200" cy="200" r="185" fill="none" stroke="#3a3024" stroke-width="2"/>
+          <circle cx="200" cy="200" r="170" fill="none" stroke="#3a3024" stroke-width="1.2"/>
+          <circle cx="200" cy="200" r="90" fill="none" stroke="#3a3024" stroke-width="1.2" stroke-dasharray="5 5"/>
+          <g id="slav-sectors"></g>
+        </svg>
+      </div>
+      <div id="slav-list" style="margin-top:1rem;"></div>
     </section>
 
     <section class="card">
@@ -174,7 +184,7 @@
 
     <section class="card">
       <h2>📖 Летопись</h2>
-      <p class="subtitle">Твои записи, как страницы книги. Сохраняются в браузере.</p>
+      <p class="subtitle">Твои записи, как страницы книги.</p>
       <label>Заголовок дня
         <input id="chr-title" placeholder="Например: Йоль, снег, Уголёк">
       </label>
@@ -198,6 +208,22 @@
       {name:"Самайн", date:"10-31", icon:"🕸", desc:"Ночь предков, граница миров. Свеча, фото предков, тишина.", ritual:"Зажги свечу за предков, посмотри фото, помолчи."}
     ];
 
+    const slav = [
+      {name:"Коляда", date:"21/22.12", analog:"Йоль", desc:"Зимнее солнцестояние, рождение нового Солнца."},
+      {name:"Святки", date:"24–31.12", analog:"12 ночей Йоля", desc:"Святые вечера, гадания, колядки."},
+      {name:"Громница", date:"2.02", analog:"Имболк", desc:"Свечи, пробуждение, гроза."},
+      {name:"Масленица", date:"февраль–март", analog:"Остара", desc:"Проводы зимы, блины, солнце."},
+      {name:"Сороки / Жаворонки", date:"22.03", analog:"Остара", desc:"Весеннее равноденствие, птицы."},
+      {name:"Красная горка", date:"после Пасхи", analog:"Белтайн", desc:"Весенний огонь, гуляния."},
+      {name:"Купала", date:"21/22.06", analog:"Лита", desc:"Летнее солнцестояние, вода и огонь."},
+      {name:"Перунов день", date:"20.07", analog:"Ламмас", desc:"Гром, урожай, сила."},
+      {name:"Спас", date:"14.08", analog:"Ламмас", desc:"Мёд, урожай, благодарность."},
+      {name:"Осенины", date:"21.09", analog:"Мабон", desc:"Осеннее равноденствие, сбор."},
+      {name:"Покров", date:"14.10", analog:"Самайн", desc:"Граница, защита, тишина."},
+      {name:"Деды", date:"8.11", analog:"Самайн", desc:"Дни предков, поминовение."}
+    ];
+
+    // Западное колесо
     const g = document.getElementById('sectors');
     const r = 170, cx = 200, cy = 200;
     const n = 8;
@@ -250,6 +276,43 @@
     document.getElementById('holiday-story').innerHTML =
       `<div class="icon">${next.icon}</div><h3>${next.name}</h3><p>${next.desc}</p><p class="ritual">Ритуал: ${next.ritual}</p>`;
 
+    // Славянское колесо
+    const sg = document.getElementById('slav-sectors');
+    const sn = slav.length;
+
+    slav.forEach((h, i) => {
+      const a1 = (i/sn)*2*Math.PI - Math.PI/2;
+      const a2 = ((i+1)/sn)*2*Math.PI - Math.PI/2;
+      const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+      const x2 = cx + r*Math.cos(a2), y2 = cy + r*Math.sin(a2);
+      const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+      path.setAttribute("d", `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
+      path.setAttribute("fill", "#221c15");
+      path.setAttribute("stroke", "#3a3024");
+      path.setAttribute("stroke-width", "1.2");
+      sg.appendChild(path);
+
+      const mid = (a1+a2)/2;
+      const tx = cx + (r-55)*Math.cos(mid);
+      const ty = cy + (r-55)*Math.sin(mid);
+      const text = document.createElementNS("http://www.w3.org/2000/svg","text");
+      text.setAttribute("x", tx);
+      text.setAttribute("y", ty);
+      text.setAttribute("fill", "#d9b36c");
+      text.setAttribute("font-size", "10");
+      text.setAttribute("text-anchor", "middle");
+      text.textContent = h.name;
+      sg.appendChild(text);
+    });
+
+    const slavList = document.getElementById('slav-list');
+    slav.forEach(h => {
+      const div = document.createElement('div');
+      div.className = 'step';
+      div.innerHTML = `<div class="text"><strong>${h.name}</strong><span>${h.date} — ${h.desc} (аналог: ${h.analog})</span></div>`;
+      slavList.appendChild(div);
+    });
+
     const stairsOrder = ["Самайн","Мабон","Ламмас","Лита","Белтайн","Остара","Имболк","Йоль"];
     const stairsBox = document.getElementById('stairs');
     stairsOrder.forEach(name => {
@@ -285,7 +348,6 @@
       bingoBox.appendChild(div);
     });
 
-    // ЛЕТОПИСЬ
     const chrList = document.getElementById('chr-list');
     const chrSave = document.getElementById('chr-save');
     const chrTitle = document.getElementById('chr-title');
