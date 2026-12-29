@@ -92,15 +92,24 @@
     .step .icon { font-size: 1.8rem; width: 2.4rem; text-align: center; }
     .step .text strong { color: var(--gold); font-family: "Cinzel", serif; font-size: 1.1rem; }
     .step .text span { display: block; font-size: 1rem; color: #d8ccb5; }
+
     .bingo { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
     .bingo-item {
       background: #221c15; border: 1px solid var(--line); border-radius: 8px;
-      padding: .7rem; display: flex; gap: .7rem; align-items: center;
-      cursor: pointer; transition: .2s; font-size: 1rem;
+      padding: .6rem; display: flex; gap: .6rem; align-items: center;
+      cursor: pointer; transition: .2s;
+      font-size: .9rem;
+      line-height: 1.35;
+      word-break: break-word;
     }
     .bingo-item:hover { border-color: var(--gold); }
     .bingo-item.done { background: rgba(217,179,108,.12); border-color: var(--gold); color: var(--gold-soft); text-decoration: line-through; }
-    .bingo-item .bicon { font-size: 1.5rem; }
+    .bingo-item .bicon { font-size: 1.4rem; flex-shrink: 0; }
+
+    @media (max-width: 500px) {
+      .bingo { grid-template-columns: 1fr; }
+      .bingo-item { font-size: .95rem; }
+    }
 
     textarea, input {
       width: 100%;
@@ -165,8 +174,11 @@
           <circle cx="200" cy="200" r="170" fill="none" stroke="#3a3024" stroke-width="1.2"/>
           <circle cx="200" cy="200" r="90" fill="none" stroke="#3a3024" stroke-width="1.2" stroke-dasharray="5 5"/>
           <g id="slav-sectors"></g>
+          <line id="slav-pointer" x1="200" y1="200" x2="200" y2="15" stroke="#d9b36c" stroke-width="3.5"/>
+          <circle cx="200" cy="200" r="7" fill="#d9b36c"/>
         </svg>
       </div>
+      <p id="slav-today" style="text-align:center;color:#d9b36c;font-style:italic;margin-top:.6rem;font-size:1.05rem;"></p>
       <div id="slav-list" style="margin-top:1rem;"></div>
     </section>
 
@@ -223,39 +235,52 @@
       {name:"Деды", date:"8.11", analog:"Самайн", desc:"Дни предков, поминовение."}
     ];
 
-    // Западное колесо
-    const g = document.getElementById('sectors');
-    const r = 170, cx = 200, cy = 200;
-    const n = 8;
+    function buildWheel(svgId, sectorsId, data, pointerId) {
+      const g = document.getElementById(sectorsId);
+      const r = 170, cx = 200, cy = 200;
+      const n = data.length;
 
-    holidays.forEach((h, i) => {
-      const a1 = (i/n)*2*Math.PI - Math.PI/2;
-      const a2 = ((i+1)/n)*2*Math.PI - Math.PI/2;
-      const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
-      const x2 = cx + r*Math.cos(a2), y2 = cy + r*Math.sin(a2);
-      const path = document.createElementNS("http://www.w3.org/2000/svg","path");
-      path.setAttribute("d", `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
-      path.setAttribute("fill", "#221c15");
-      path.setAttribute("stroke", "#3a3024");
-      path.setAttribute("stroke-width", "1.2");
-      g.appendChild(path);
+      data.forEach((h, i) => {
+        const a1 = (i/n)*2*Math.PI - Math.PI/2;
+        const a2 = ((i+1)/n)*2*Math.PI - Math.PI/2;
+        const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+        const x2 = cx + r*Math.cos(a2), y2 = cy + r*Math.sin(a2);
+        const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+        path.setAttribute("d", `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
+        path.setAttribute("fill", "#221c15");
+        path.setAttribute("stroke", "#3a3024");
+        path.setAttribute("stroke-width", "1.2");
+        g.appendChild(path);
 
-      const mid = (a1+a2)/2;
-      const tx = cx + (r-55)*Math.cos(mid);
-      const ty = cy + (r-55)*Math.sin(mid);
-      const text = document.createElementNS("http://www.w3.org/2000/svg","text");
-      text.setAttribute("x", tx);
-      text.setAttribute("y", ty);
-      text.setAttribute("fill", "#d9b36c");
-      text.setAttribute("font-size", "14");
-      text.setAttribute("text-anchor", "middle");
-      text.textContent = h.name;
-      g.appendChild(text);
-    });
+        const mid = (a1+a2)/2;
+        const tx = cx + (r-55)*Math.cos(mid);
+        const ty = cy + (r-55)*Math.sin(mid);
+        const text = document.createElementNS("http://www.w3.org/2000/svg","text");
+        text.setAttribute("x", tx);
+        text.setAttribute("y", ty);
+        text.setAttribute("fill", "#d9b36c");
+        text.setAttribute("font-size", n > 10 ? "9" : "14");
+        text.setAttribute("text-anchor", "middle");
+        text.textContent = h.name;
+        g.appendChild(text);
+      });
+    }
+
+    buildWheel('wheel', 'sectors', holidays, 'pointer');
+    buildWheel('slav-wheel', 'slav-sectors', slav, 'slav-pointer');
+
+    function parseDate(dateStr) {
+      const m1 = dateStr.match(/(\d{1,2})[./](\d{1,2})/);
+      if (m1) return {month: parseInt(m1[2]), day: parseInt(m1[1])};
+      const m2 = dateStr.match(/(\d{1,2})\.(\d{1,2})/);
+      if (m2) return {month: parseInt(m2[2]), day: parseInt(m2[1])};
+      return null;
+    }
 
     const now = new Date();
-    let next = holidays[0];
-    let best = 999;
+
+    // Западное: следующий
+    let next = holidays[0], best = Infinity;
     holidays.forEach(h => {
       const [m,d] = h.date.split('-').map(Number);
       let hd = new Date(now.getFullYear(), m-1, d);
@@ -265,8 +290,9 @@
     });
 
     const idx = holidays.indexOf(next);
+    const n = holidays.length;
     const angle = (idx + 0.5) / n * 2 * Math.PI - Math.PI/2;
-    const px = cx + 155*Math.cos(angle), py = cy + 155*Math.sin(angle);
+    const px = 200 + 155*Math.cos(angle), py = 200 + 155*Math.sin(angle);
     document.getElementById('pointer').setAttribute('x2', px);
     document.getElementById('pointer').setAttribute('y2', py);
 
@@ -276,34 +302,26 @@
     document.getElementById('holiday-story').innerHTML =
       `<div class="icon">${next.icon}</div><h3>${next.name}</h3><p>${next.desc}</p><p class="ritual">Ритуал: ${next.ritual}</p>`;
 
-    // Славянское колесо
-    const sg = document.getElementById('slav-sectors');
-    const sn = slav.length;
-
-    slav.forEach((h, i) => {
-      const a1 = (i/sn)*2*Math.PI - Math.PI/2;
-      const a2 = ((i+1)/sn)*2*Math.PI - Math.PI/2;
-      const x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
-      const x2 = cx + r*Math.cos(a2), y2 = cy + r*Math.sin(a2);
-      const path = document.createElementNS("http://www.w3.org/2000/svg","path");
-      path.setAttribute("d", `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
-      path.setAttribute("fill", "#221c15");
-      path.setAttribute("stroke", "#3a3024");
-      path.setAttribute("stroke-width", "1.2");
-      sg.appendChild(path);
-
-      const mid = (a1+a2)/2;
-      const tx = cx + (r-55)*Math.cos(mid);
-      const ty = cy + (r-55)*Math.sin(mid);
-      const text = document.createElementNS("http://www.w3.org/2000/svg","text");
-      text.setAttribute("x", tx);
-      text.setAttribute("y", ty);
-      text.setAttribute("fill", "#d9b36c");
-      text.setAttribute("font-size", "10");
-      text.setAttribute("text-anchor", "middle");
-      text.textContent = h.name;
-      sg.appendChild(text);
+    // Славянское: текущий/следующий
+    let slavNext = slav[0], bestS = Infinity;
+    slav.forEach(h => {
+      const p = parseDate(h.date);
+      if (!p) return;
+      let hd = new Date(now.getFullYear(), p.month-1, p.day);
+      if (hd < now) hd = new Date(now.getFullYear()+1, p.month-1, p.day);
+      const diff = hd - now;
+      if (diff < bestS) { bestS = diff; slavNext = h; }
     });
+
+    const sidx = slav.indexOf(slavNext);
+    const sn = slav.length;
+    const sangle = (sidx + 0.5) / sn * 2 * Math.PI - Math.PI/2;
+    const spx = 200 + 155*Math.cos(sangle), spy = 200 + 155*Math.sin(sangle);
+    document.getElementById('slav-pointer').setAttribute('x2', spx);
+    document.getElementById('slav-pointer').setAttribute('y2', spy);
+
+    document.getElementById('slav-today').textContent =
+      `Следующий славянский праздник: ${slavNext.name} (${slavNext.date})`;
 
     const slavList = document.getElementById('slav-list');
     slav.forEach(h => {
