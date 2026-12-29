@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Гримуар • Колесо года</title>
+  <title>Гримуар • Лес и Луна</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -98,14 +98,11 @@
       background: #221c15; border: 1px solid var(--line); border-radius: 8px;
       padding: .6rem; display: flex; gap: .6rem; align-items: center;
       cursor: pointer; transition: .2s;
-      font-size: .9rem;
-      line-height: 1.35;
-      word-break: break-word;
+      font-size: .9rem; line-height: 1.35; word-break: break-word;
     }
     .bingo-item:hover { border-color: var(--gold); }
     .bingo-item.done { background: rgba(217,179,108,.12); border-color: var(--gold); color: var(--gold-soft); text-decoration: line-through; }
     .bingo-item .bicon { font-size: 1.4rem; flex-shrink: 0; }
-
     @media (max-width: 500px) {
       .bingo { grid-template-columns: 1fr; }
       .bingo-item { font-size: .95rem; }
@@ -140,12 +137,26 @@
     .chronicle-entry .date { color: var(--gold); font-family: "Cinzel", serif; font-size: .95rem; }
     .chronicle-entry .text { margin-top: .3rem; white-space: pre-wrap; }
     .ritual { margin-top: .4rem; font-size: .95rem; color: #c9bda6; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: .4rem .3rem; border-bottom: 1px solid #2c261d; text-align: left; }
+    th { color: var(--gold); }
+
+    .spell {
+      background: #221c15;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: .7rem .9rem;
+      margin-bottom: .6rem;
+    }
+    .spell strong { color: var(--gold); font-family: "Cinzel", serif; }
+    .spell em { display: block; margin-top: .3rem; color: #d8ccb5; font-style: italic; }
   </style>
 </head>
 <body>
   <header>
     <h1>🌙 Гримуар 🌿</h1>
-    <p>Колесо года • славянский круг • луна • травы</p>
+    <p>Колесо года • славянский круг • луна 2027 • травы • заклинания</p>
   </header>
 
   <main>
@@ -183,6 +194,41 @@
     </section>
 
     <section class="card">
+      <h2>🌕 Лунный календарь 2027</h2>
+      <p class="subtitle">Фазы на 2027 (новолуния и полнолуния).</p>
+      <table>
+        <tr><th>Месяц</th><th>Новолуние</th><th>Полнолуние</th></tr>
+        <tr><td>Январь</td><td>7</td><td>22</td></tr>
+        <tr><td>Февраль</td><td>6</td><td>20</td></tr>
+        <tr><td>Март</td><td>8</td><td>22</td></tr>
+        <tr><td>Апрель</td><td>6</td><td>20</td></tr>
+        <tr><td>Май</td><td>6</td><td>20</td></tr>
+        <tr><td>Июнь</td><td>4</td><td>18</td></tr>
+        <tr><td>Июль</td><td>4</td><td>18</td></tr>
+        <tr><td>Август</td><td>2</td><td>17</td></tr>
+        <tr><td>Сентябрь</td><td>1</td><td>15</td></tr>
+        <tr><td>Октябрь</td><td>1</td><td>15</td></tr>
+        <tr><td>Ноябрь</td><td>30</td><td>13</td></tr>
+        <tr><td>Декабрь</td><td>29</td><td>13</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>🌿 Травы Подмосковья</h2>
+      <table>
+        <tr><th>Трава</th><th>Сезон</th><th>Где</th></tr>
+        <tr><td>Зверобой</td><td>Июнь–июль</td><td>Луга, опушки</td></tr>
+        <tr><td>Душица</td><td>Июль–август</td><td>Сухие луга</td></tr>
+        <tr><td>Тысячелистник</td><td>Июнь–сентябрь</td><td>Луга, обочины</td></tr>
+        <tr><td>Ромашка</td><td>Июнь–август</td><td>Поляны</td></tr>
+        <tr><td>Подорожник</td><td>Май–сентябрь</td><td>Тропы</td></tr>
+        <tr><td>Иван-чай</td><td>Июль–август</td><td>Вырубки</td></tr>
+        <tr><td>Крапива</td><td>Май–июнь</td><td>Влажные места</td></tr>
+        <tr><td>Полынь</td><td>Июнь–август</td><td>Пустыри</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
       <h2>🪜 Лестница сезонов</h2>
       <p class="subtitle">Сверху вниз — от тьмы к свету.</p>
       <div class="stairs" id="stairs"></div>
@@ -192,6 +238,15 @@
       <h2>🌲 Бинго лесной ведьмы</h2>
       <p class="subtitle">Отметь то, что про тебя. Сохраняется в браузере.</p>
       <div class="bingo" id="bingo"></div>
+    </section>
+
+    <section class="card">
+      <h2>🕯 Заклинания</h2>
+      <p class="subtitle">Безопасные слова-настройки. Без вреда, без призыва.</p>
+      <div class="spell"><strong>Заклинание тишины</strong><em>«Тишина во мне, тишина вокруг. Я в безопасности.»</em></div>
+      <div class="spell"><strong>Заклинание леса</strong><em>«Лес меня слышит, лес меня держит. Я дома.»</em></div>
+      <div class="spell"><strong>Заклинание дома</strong><em>«Стены мои, тепло моё. Всё живое под защитой.»</em></div>
+      <div class="spell"><strong>Заклинание сна</strong><em>«Ночь мягкая, глаза закрываются. Утро придёт.»</em></div>
     </section>
 
     <section class="card">
@@ -205,6 +260,12 @@
       </label>
       <button id="chr-save">Добавить в летопись</button>
       <div id="chr-list" style="margin-top:1rem;"></div>
+    </section>
+
+    <section class="card">
+      <h2>📝 Заметки</h2>
+      <textarea id="notes" rows="6" placeholder="Твои наблюдения, травы, сны..."></textarea>
+      <button id="save-notes">Сохранить</button>
     </section>
   </main>
 
@@ -235,7 +296,7 @@
       {name:"Деды", date:"8.11", analog:"Самайн", desc:"Дни предков, поминовение."}
     ];
 
-    function buildWheel(svgId, sectorsId, data, pointerId) {
+    function buildWheel(sectorsId, data) {
       const g = document.getElementById(sectorsId);
       const r = 170, cx = 200, cy = 200;
       const n = data.length;
@@ -266,20 +327,17 @@
       });
     }
 
-    buildWheel('wheel', 'sectors', holidays, 'pointer');
-    buildWheel('slav-wheel', 'slav-sectors', slav, 'slav-pointer');
+    buildWheel('sectors', holidays);
+    buildWheel('slav-sectors', slav);
 
     function parseDate(dateStr) {
       const m1 = dateStr.match(/(\d{1,2})[./](\d{1,2})/);
       if (m1) return {month: parseInt(m1[2]), day: parseInt(m1[1])};
-      const m2 = dateStr.match(/(\d{1,2})\.(\d{1,2})/);
-      if (m2) return {month: parseInt(m2[2]), day: parseInt(m2[1])};
       return null;
     }
 
     const now = new Date();
 
-    // Западное: следующий
     let next = holidays[0], best = Infinity;
     holidays.forEach(h => {
       const [m,d] = h.date.split('-').map(Number);
@@ -302,7 +360,6 @@
     document.getElementById('holiday-story').innerHTML =
       `<div class="icon">${next.icon}</div><h3>${next.name}</h3><p>${next.desc}</p><p class="ritual">Ритуал: ${next.ritual}</p>`;
 
-    // Славянское: текущий/следующий
     let slavNext = slav[0], bestS = Infinity;
     slav.forEach(h => {
       const p = parseDate(h.date);
@@ -397,6 +454,13 @@
     };
 
     loadChronicle();
+
+    const notes = document.getElementById('notes');
+    notes.value = localStorage.getItem('grimoire-notes') || '';
+    document.getElementById('save-notes').onclick = () => {
+      localStorage.setItem('grimoire-notes', notes.value);
+      alert('Сохранено 🕯');
+    };
   </script>
 </body>
 </html>
